@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kuis Matematika Kelas 6</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f7ff;
+padding:20px
+}
+.box{
+background:white;
+padding:20px;
+border-radius:12px;
+max-width:600px;
+margin:auto
+}
+button{
+padding:10px 20px;
+margin:8px;
+border:none;
+border-radius:6px;
+background:#4CAF50;
+color:white;
+font-size:16px;
+cursor:pointer
+}
+button:hover{opacity:0.8}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>Kuis Matematika Kelas 6</h2>
+<p id="soal"></p>
+<div id="jawaban"></div>
+<p id="hasil"></p>
+<button onclick="next()">Soal Berikutnya</button>
+</div>
+
+<script>
+
+const quiz = [
+
+{q:"1. Gambar diperbesar dari 4 cm menjadi 8 cm. Faktor skalanya adalah...",
+a:["2","1/2","4","8"],k:0},
+
+{q:"2. Panjang gambar awal 10 cm diperkecil menjadi 5 cm. Faktor skala...",
+a:["2","1/2","5","10"],k:1},
+
+{q:"3. Jika gambar diperbesar 3 kali, maka faktor skalanya...",
+a:["3","1/3","6","9"],k:0},
+
+{q:"4. Ukuran awal 6 cm menjadi 3 cm. Ini termasuk...",
+a:["Perbesaran","Perkecilan","Skala peta","Jarak sebenarnya"],k:1},
+
+{q:"5. Gambar 5 cm diperbesar jadi 15 cm. Faktor skala...",
+a:["2","3","5","10"],k:1},
+
+{q:"6. Ukuran 12 cm diperkecil jadi 4 cm. Faktor skala...",
+a:["1/2","1/3","2","3"],k:1},
+
+{q:"7. Panjang gambar awal 8 cm menjadi 16 cm. Termasuk...",
+a:["Perkecilan","Perbesaran","Skala","Jarak"],k:1},
+
+{q:"8. Faktor skala perkecilan dari 10 cm menjadi 2 cm adalah...",
+a:["5","1/5","2","10"],k:1},
+
+{q:"9. Jika gambar diperbesar 4 kali, maka 2 cm menjadi...",
+a:["6","4","8","10"],k:2},
+
+{q:"10. 9 cm diperkecil menjadi 3 cm. Faktor skala...",
+a:["3","1/3","6","1/6"],k:1},
+
+{q:"11. Skala peta 1 : 1000. Jarak peta 5 cm. Jarak sebenarnya...",
+a:["50 m","5 m","500 m","5000 m"],k:0},
+
+{q:"12. Skala 1 : 100. Jarak peta 2 cm. Jarak sebenarnya...",
+a:["2 m","20 m","200 m","100 m"],k:0},
+
+{q:"13. Jarak sebenarnya 300 m, skala 1:1000. Jarak peta...",
+a:["30 cm","3 cm","300 cm","0,3 cm"],k:1},
+
+{q:"14. Skala 1:500. Jarak peta 4 cm. Jarak sebenarnya...",
+a:["20 m","200 m","2 m","40 m"],k:0},
+
+{q:"15. Jarak sebenarnya 100 m, skala 1:100. Jarak peta...",
+a:["100 cm","1 cm","10 cm","1000 cm"],k:2},
+
+{q:"16. Skala 1:2000. Jarak peta 3 cm. Jarak sebenarnya...",
+a:["60 m","600 m","6 m","300 m"],k:0},
+
+{q:"17. Jarak peta 5 cm, jarak sebenarnya 50 m. Skala...",
+a:["1:10","1:100","1:1000","1:500"],k:1},
+
+{q:"18. Skala 1:1000 artinya...",
+a:["1 cm = 10 m","1 cm = 100 m","1 cm = 1 m","1 cm = 1000 m"],k:0},
+
+{q:"19. Jarak peta 1 cm, skala 1:500. Jarak sebenarnya...",
+a:["5 m","50 m","500 m","5000 m"],k:0},
+
+{q:"20. Skala 1:100, jarak peta 7 cm. Jarak sebenarnya...",
+a:["7 m","70 m","700 m","0,7 m"],k:0}
+
+];
+
+let no=0, skor=0;
+
+function tampil(){
+document.getElementById("hasil").innerHTML="";
+document.getElementById("soal").innerHTML=quiz[no].q;
+let html="";
+quiz[no].a.forEach((j,i)=>{
+html+=`<button onclick="cek(${i})">${j}</button><br>`;
+});
+document.getElementById("jawaban").innerHTML=html;
+}
+
+function cek(i){
+if(i==quiz[no].k){
+skor++;
+document.getElementById("hasil").innerHTML="✅ Benar";
+}else{
+document.getElementById("hasil").innerHTML="❌ Salah";
+}
+}
+
+function next(){
+no++;
+if(no<quiz.length){
+tampil();
+}else{
+document.querySelector(".box").innerHTML=
+"<h2>Selesai</h2><h3>Skor: "+skor+" / "+quiz.length+"</h3>";
+}
+}
+
+tampil();
+
+</script>
+
+</body>
+</html>
